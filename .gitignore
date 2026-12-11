@@ -1,0 +1,24 @@
+# --- Python ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# --- Environment (ADR 0011) -------------------------------------------------
+# Rebuilt from pyproject.toml + uv.lock with `uv sync`. uv.lock IS committed.
+.venv/
+
+# --- Training output (ADR 0006) ---------------------------------------------
+# Checkpoints, metrics and samples: large, and reproducible from code + config + seed.
+runs/
+
+# --- Data (ADR 0006, ADR 0010) ----------------------------------------------
+# Corpora live in ../shared-data/, outside this repo. If data ever lands in
+# data/ by mistake, keep it out of git. Only the manifest is tracked.
+data/*
+!data/sources.json
+
+# --- Editors / OS -----------------------------------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
